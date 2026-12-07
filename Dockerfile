@@ -5,7 +5,7 @@ ARG ALPINE_VERSION=3.23
 FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-alpine AS frontend-builder
 
 WORKDIR /src/frontend
-RUN npm install -g pnpm@11.5.2
+RUN npm install -g pnpm@12.26.0
 
 COPY frontend/package.json frontend/pnpm-lock.yaml ./
 RUN --mount=type=cache,id=grok2api-pnpm,target=/pnpm/store \
